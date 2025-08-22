@@ -1,0 +1,58 @@
+export const birthdayProducts = [
+  {
+    id: 9,
+    name: "Happy Birthday Card",
+    image: "/colorful-birthday-card-balloons.png",
+    originalPrice: 299,
+    salePrice: 199,
+  },
+  {
+    id: 10,
+    name: "Birthday Photo Frame",
+    image: "/placeholder-mvgii.png",
+    originalPrice: 599,
+    salePrice: 399,
+  },
+  {
+    id: 11,
+    name: "Birthday Cake Candles",
+    image: "/colorful-birthday-cake.png",
+    originalPrice: 199,
+    salePrice: 149,
+  },
+  {
+    id: 12,
+    name: "Birthday Gift Box",
+    image: "/wrapped-birthday-gift.png",
+    originalPrice: 799,
+    salePrice: 549,
+  },
+  {
+    id: 13,
+    name: "Birthday Balloon Set",
+    image: "/colorful-birthday-balloons.png",
+    originalPrice: 399,
+    salePrice: 299,
+  },
+  {
+    id: 14,
+    name: "Birthday Banner",
+    image: "/happy-birthday-banner.png",
+    originalPrice: 249,
+    salePrice: 179,
+  },
+  {
+    id: 15,
+    name: "Birthday Mug",
+    image: "/personalized-birthday-mug.png",
+    originalPrice: 449,
+    salePrice: 299,
+  },
+  {
+    id: 16,
+    name: "Birthday T-Shirt",
+    image: "/birthday-t-shirt-design.png",
+    originalPrice: 699,
+    salePrice: 499,
+  },
+];

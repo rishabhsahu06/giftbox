@@ -1,0 +1,58 @@
+export const anniversaryProducts = [
+  {
+    id: 17,
+    name: "Anniversary Photo Album",
+    image: "/elegant-anniversary-album.png",
+    originalPrice: 899,
+    salePrice: 649,
+  },
+  {
+    id: 18,
+    name: "Anniversary Wine Glasses",
+    image: "/crystal-anniversary-wine-glasses.png",
+    originalPrice: 1299,
+    salePrice: 999,
+  },
+  {
+    id: 19,
+    name: "Anniversary Card",
+    image: "/placeholder-jaddc.png",
+    originalPrice: 199,
+    salePrice: 149,
+  },
+  {
+    id: 20,
+    name: "Anniversary Candle Set",
+    image: "/romantic-anniversary-candles-roses.png",
+    originalPrice: 599,
+    salePrice: 449,
+  },
+  {
+    id: 21,
+    name: "Anniversary Jewelry Box",
+    image: "/placeholder-dzhx1.png",
+    originalPrice: 1599,
+    salePrice: 1199,
+  },
+  {
+    id: 22,
+    name: "Anniversary Cushion",
+    image: "/placeholder-4rvsn.png",
+    originalPrice: 799,
+    salePrice: 599,
+  },
+  {
+    id: 23,
+    name: "Anniversary Clock",
+    image: "/placeholder-5244p.png",
+    originalPrice: 1099,
+    salePrice: 799,
+  },
+  {
+    id: 24,
+    name: "Anniversary Keychain",
+    image: "/placeholder-gijy9.png",
+    originalPrice: 399,
+    salePrice: 299,
+  },
+];
