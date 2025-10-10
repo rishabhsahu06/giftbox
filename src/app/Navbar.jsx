@@ -149,15 +149,15 @@ export default function Navbar() {
               <Link href="/auth/signin">
                 <Button
                   variant="ghost"
-                  className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                  className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 cursor-pointer"
                 >
                   <User className="h-4 w-4" />
-                  <span>Login</span>
+                  <span >Login</span>
                 </Button>
               </Link>
               <Button
                 variant="ghost"
-                className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 cursor-pointer"
               >
                 <ShoppingCart className="h-4 w-4" />
                 <span>Cart (0)</span>

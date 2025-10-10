@@ -1,13 +1,13 @@
 "use client";
-
 import { useState, Suspense } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { X, ChevronDown, ArrowRight } from "lucide-react";
+import { X, ChevronDown, ArrowRight, Loader2 } from "lucide-react";
+import Image from "next/image";
+import { signIn } from "next-auth/react";
 
-// Move the main form into a child component
 function SignUpForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -19,13 +19,9 @@ function SignUpForm() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const router = useRouter();
-
-  // Import useSearchParams here, inside the child component
-  const { useSearchParams } = require("next/navigation");
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
 
-  // Remove signIn usage if next-auth is not installed
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -52,7 +48,7 @@ function SignUpForm() {
 
     try {
       setSuccess("Account created successfully! Redirecting...");
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
       router.push(callbackUrl);
       router.refresh();
     } catch (error) {
@@ -63,26 +59,23 @@ function SignUpForm() {
     }
   };
 
-  // Remove Google sign in if next-auth is not installed
-  const handleGoogleSignIn = async () => {
-    setIsLoading(true);
-    setError("Google sign-in is not available.");
-    setIsLoading(false);
+  const handleGoogleSignIn = () => {
+    signIn("google", { callbackUrl: callbackUrl });
   };
 
   return (
-    <div className="min-h-screen flex">
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600">
+    <div className="min-h-screen flex p-6 rounded-2xl justify-center gap-3">
+      <div className="hidden h-auto lg:flex lg:w-1/3 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br">
           <img
-            src="/floating-gift-boxes-blue-background.jpg"
+            src="/loginsingup/signup.png"
             alt="Floating gift boxes with golden ribbons on blue background"
-            className="w-full h-full object-cover"
+            className="w-auto h-auto object-cover rounded-2xl justify-center"
           />
         </div>
       </div>
 
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+      <div className="w-full lg:w-1/3 border rounded-2xl flex items-center justify-center p-4 bg-white">
         <div className="w-full max-w-md">
           <div className="flex justify-between items-center mb-8">
             <div>
@@ -101,7 +94,8 @@ function SignUpForm() {
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-2">
+            {/* Inputs */}
             <div>
               <label className="block text-sm font-medium text-gray-900 mb-2">
                 Full Name
@@ -120,7 +114,7 @@ function SignUpForm() {
               <label className="block text-sm font-medium text-gray-900 mb-2">
                 Phone No.
               </label>
-              <div className="flex gap-2">
+              <div className="flex gap-1">
                 <div className="relative">
                   <select
                     value={countryCode}
@@ -197,27 +191,37 @@ function SignUpForm() {
               </div>
             )}
 
+            {/* 🔥 Button with loader */}
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full h-12 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg transition-colors"
+              className="w-full h-12 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg transition-colors flex justify-center items-center gap-2 cursor-pointer"
             >
-              {isLoading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
+              {isLoading ? (
+                <>
+                  <Loader2 className="animate-spin w-5 h-5" />
+                  Creating Account...
+                </>
+              ) : (
+                "CREATE ACCOUNT"
+              )}
             </Button>
           </form>
 
+          {/* OR Divider */}
           <div className="flex items-center my-6">
             <div className="flex-1 border-t border-gray-200"></div>
             <span className="px-4 text-sm text-gray-500">OR</span>
             <div className="flex-1 border-t border-gray-200"></div>
           </div>
 
+          {/* Google Button */}
           <Button
             type="button"
             variant="outline"
             onClick={handleGoogleSignIn}
             disabled={isLoading}
-            className="w-full h-12 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-medium rounded-lg transition-colors flex items-center justify-center gap-3"
+            className="w-full h-12 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 font-medium rounded-lg transition-colors flex items-center justify-center gap-3 cursor-pointer"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
