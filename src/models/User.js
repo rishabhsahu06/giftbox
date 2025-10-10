@@ -10,21 +10,24 @@ const userSchema = new mongoose.Schema({
     unique: true,
     match: [/.+\@.+\..+/, 'Please enter a valid email address'],
   },
-  password: { type: String, required: [true, 'Password is required'], select: false },
+  // Make the password field NOT required at the schema level
+  password: { type: String, select: false }, 
   role: { type: String, enum: ['user', 'admin'], default: 'user' },
+  // Add a field to track the provider
+  provider: { type: String, default: 'credentials' }, 
 }, { timestamps: true });
 
-// Hash password before saving
+// Hash password before saving, ONLY IF it is provided and modified
 userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) {
+  if (!this.isModified('password') || !this.password) {
     return next();
   }
   this.password = await bcrypt.hash(this.password, 12);
   next();
 });
 
-// Method to compare password for login
 userSchema.methods.comparePassword = async function (enteredPassword) {
+  if (!this.password) return false;
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
