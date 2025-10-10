@@ -2,10 +2,9 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy } from "react";
 import Image from "next/image";
 
-// Import Swiper styles
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -156,9 +155,8 @@ const HeroCard = ({ card, priority = false }) => {
               alt={`${card.title} ${card.subtitle}`}
               width={160}
               height={160}
-              className={`object-cover w-full h-full rounded-lg transition-opacity duration-300 ${
-                imageLoaded ? "opacity-100" : "opacity-0"
-              }`}
+              className={`object-cover w-full h-full rounded-lg transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"
+                }`}
               priority={priority}
               onLoad={() => setImageLoaded(true)}
               onError={() => {
@@ -254,28 +252,16 @@ function Hero() {
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}
-          lazy={true}
-          preloadImages={false}
+          lazy={{ loadPrevNext: true }} // ✅ enable lazy loading
           breakpoints={{
-            640: {
-              slidesPerView: 1.5,
-              spaceBetween: 20,
-            },
-            768: {
-              slidesPerView: 2,
-              spaceBetween: 24,
-            },
-            1024: {
-              slidesPerView: 2.5,
-              spaceBetween: 32,
-            },
-            1280: {
-              slidesPerView: 3,
-              spaceBetween: 32,
-            },
+            640: { slidesPerView: 1.5, spaceBetween: 20 },
+            768: { slidesPerView: 2, spaceBetween: 24 },
+            1024: { slidesPerView: 2.5, spaceBetween: 32 },
+            1280: { slidesPerView: 3, spaceBetween: 32 },
           }}
-          className="hero-swiper"
         >
+
+
           {data.map((card, index) => (
             <SwiperSlide key={card.id}>
               <HeroCard card={card} priority={index === 0} />
