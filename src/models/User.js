@@ -1,4 +1,3 @@
-// src/models/User.js
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
@@ -10,10 +9,16 @@ const userSchema = new mongoose.Schema({
     unique: true,
     match: [/.+\@.+\..+/, 'Please enter a valid email address'],
   },
-  // Make the password field NOT required at the schema level
+  phone: { type: String }, // New contact field
+  address: {             // New address object
+    street: { type: String },
+    city: { type: String },
+    state: { type: String },
+    postalCode: { type: String },
+    country: { type: String },
+  },
   password: { type: String, select: false }, 
   role: { type: String, enum: ['user', 'admin'], default: 'user' },
-  // Add a field to track the provider
   provider: { type: String, default: 'credentials' }, 
 }, { timestamps: true });
 
